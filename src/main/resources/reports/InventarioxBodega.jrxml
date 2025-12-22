@@ -1,0 +1,118 @@
+<!-- Created with Jaspersoft Studio version 7.0.2.final using JasperReports Library version 7.0.2-31532122640f516c6d17238ae0e41a08113d5ac0  -->
+<jasperReport name="InventarioxBodega" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5bc49538-64e7-4c8c-bf85-c85443beb44a">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="InventarioxBodega"/>
+	<query language="json"><![CDATA[]]></query>
+	<field name="bodega" class="java.lang.String">
+		<description><![CDATA[bodega]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="bodega"/>
+	</field>
+	<field name="codArticulo" class="java.lang.String">
+		<description><![CDATA[codArticulo]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="codArticulo"/>
+	</field>
+	<field name="nomArticulo" class="java.lang.String">
+		<description><![CDATA[nomArticulo]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="nomArticulo"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<description><![CDATA[estado]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="estado"/>
+	</field>
+	<field name="unidad" class="java.lang.String">
+		<description><![CDATA[unidad]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="unidad"/>
+	</field>
+	<field name="cantidad" class="java.lang.Integer">
+		<description><![CDATA[cantidad]]></description>
+		<property name="net.sf.jasperreports.json.field.expression" value="cantidad"/>
+	</field>
+	<variable name="Tot_CantxGrp" resetType="Group" calculation="Sum" resetGroup="Bodegas" class="java.lang.Integer">
+		<description><![CDATA[Suma Cantidad]]></description>
+		<expression><![CDATA[$F{cantidad}]]></expression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="fecha hoy" class="java.util.Date">
+		<expression><![CDATA[new Date()]]></expression>
+		<initialValueExpression><![CDATA[new Date()]]></initialValueExpression>
+	</variable>
+	<group name="Bodegas">
+		<expression><![CDATA[$F{bodega}]]></expression>
+		<groupHeader>
+			<band height="41">
+				<element kind="textField" uuid="b985bcdc-b619-4c4d-ac52-db4e17b4ab3d" x="1" y="0" width="349" height="20" fontSize="14.0" bold="true" hTextAlign="Left">
+					<expression><![CDATA[$F{bodega}]]></expression>
+				</element>
+				<element kind="line" uuid="69a8b3ce-b485-494f-baa6-32af8738b7b2" x="1" y="20" width="549" height="1" forecolor="#030303">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</element>
+				<element kind="frame" uuid="3b978330-8496-4341-8c17-2270fec1cc1b" mode="Opaque" x="1" y="21" width="548" height="20" backcolor="#E6E6E6">
+					<element kind="textField" uuid="aa378e97-28c5-4798-9269-b7f56bad8dad" x="318" y="0" width="80" height="20">
+						<expression><![CDATA["Unidad"]]></expression>
+					</element>
+					<element kind="textField" uuid="a126637a-4402-4141-bd3f-737f08490846" x="398" y="0" width="80" height="20">
+						<expression><![CDATA["Estado"]]></expression>
+					</element>
+					<element kind="textField" uuid="f28d404d-e49c-4fa5-81a8-1383b88c2abf" x="478" y="0" width="70" height="20" hTextAlign="Center">
+						<expression><![CDATA["Cantidad"]]></expression>
+					</element>
+					<element kind="textField" uuid="f496a1ab-c9fd-46a3-892f-32032cca3f25" x="0" y="0" width="80" height="20" hTextAlign="Center">
+						<expression><![CDATA["Articulo"]]></expression>
+					</element>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="36">
+				<element kind="staticText" uuid="3f90a638-fb4a-4f34-bbdc-7e6079129cce" x="399" y="8" width="80" height="20" bold="true" hTextAlign="Left">
+					<text><![CDATA[TOTAL]]></text>
+				</element>
+				<element kind="textField" uuid="7cdaf675-17fa-42f8-b715-6c20fda13daa" x="479" y="8" width="70" height="20" evaluationTime="Group" linkTarget="Self" evaluationGroup="Bodegas" hTextAlign="Center">
+					<expression><![CDATA[$V{Tot_CantxGrp}]]></expression>
+				</element>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="45" splitType="Stretch">
+		<element kind="staticText" uuid="41844994-5055-4b78-a395-a7c371af9f57" stretchType="NoStretch" x="1" y="10" width="549" height="30" rotation="None" fontName="Serif" fontSize="16.0" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[INVENTARIO]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+	</title>
+	<pageHeader splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageHeader>
+	<columnHeader splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<element kind="textField" uuid="45ac257f-2874-496d-b7cf-16927d3755e0" x="1" y="0" width="80" height="20" hTextAlign="Center">
+				<expression><![CDATA[$F{codArticulo}]]></expression>
+			</element>
+			<element kind="textField" uuid="160fefc1-2f6b-4d73-84f2-ac9187f89960" x="81" y="0" width="238" height="20" hTextAlign="Left">
+				<expression><![CDATA[$F{nomArticulo}]]></expression>
+			</element>
+			<element kind="textField" uuid="ed2fef1e-eef6-4ea8-9127-0934cbb60405" x="319" y="0" width="80" height="20" hTextAlign="Left">
+				<expression><![CDATA[$F{unidad}]]></expression>
+			</element>
+			<element kind="textField" uuid="b887b1e2-e120-4ce7-9e9e-6e3f339586fc" x="399" y="0" width="80" height="20" hTextAlign="Left">
+				<expression><![CDATA[$F{estado}]]></expression>
+			</element>
+			<element kind="textField" uuid="e2aae52e-af38-4ea3-b008-3664a619a410" x="479" y="0" width="70" height="20" hTextAlign="Center">
+				<expression><![CDATA[$F{cantidad}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnFooter>
+	<pageFooter height="34" splitType="Stretch">
+		<element kind="textField" uuid="39ad98ed-7798-4485-a03a-4b16501a0673" x="0" y="10" width="180" height="20" pattern="M/d/yy h:mm a" linkTarget="Self">
+			<expression><![CDATA[$V{fecha hoy}]]></expression>
+		</element>
+	</pageFooter>
+	<summary splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</summary>
+</jasperReport>
