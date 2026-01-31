@@ -50,15 +50,9 @@ public class Compra {
     @Column(name = "nro_docum", nullable = false)
     private Integer nroDocum;
 
-    @Column(name = "factura", length = 30, nullable = false)
-    private String factura;
-
-    @Column(name = "id_pago", nullable = false)
-    private Integer idPago;
-
-    @Column(name = "fec_venc", nullable = false)
-    private LocalDate fecVenc;
-
+    @Column(name = "remito", length = 30, nullable = false)
+    private String remito;
+    
     @Column(name = "ingresa_bodega", length = 2, nullable = false)
     private String ingresaBodega;
 

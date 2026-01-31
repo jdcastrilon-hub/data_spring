@@ -1,10 +1,14 @@
 package com.data.data.model.module.compras;
 
 import java.math.BigDecimal;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.Getter;
@@ -18,9 +22,17 @@ import lombok.Setter;
 @Getter
 @Setter
 public class CompraDetalle {
-    
-@EmbeddedId
+
+    @EmbeddedId
     private CompraDetalleId id;
+
+    // Relación Many-to-One con T_compras (Cabecera)
+    // El campo 'id_trans' es parte de la clave compuesta.
+    @MapsId("idTrans") 
+    @ManyToOne
+    @JoinColumn(name = "id_trans", referencedColumnName = "id_trans")
+    @JsonIgnore
+    private Compra cabecera;
 
     @Column(name = "ref_compras", length = 100, nullable = false)
     private String refCompras;
@@ -33,6 +45,9 @@ public class CompraDetalle {
 
     @Column(name = "cantidad", nullable = false)
     private Integer cantidad;
+
+    @Column(name = "id_lote", nullable = false)
+    private Integer idLote;    
 
     @Column(name = "stock", nullable = false)
     private Integer stock;
@@ -66,4 +81,7 @@ public class CompraDetalle {
 
     @Column(name = "costo_total", nullable = false, precision = 14, scale = 2)
     private BigDecimal costoTotal;
+
+    @Column(name = "importe", nullable = false, precision = 14, scale = 2)
+    private BigDecimal importeTotal;
 }

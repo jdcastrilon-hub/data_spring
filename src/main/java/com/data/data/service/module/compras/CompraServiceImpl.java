@@ -3,12 +3,23 @@ package com.data.data.service.module.compras;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.data.data.model.module.compras.Compra;
+import com.data.data.model.module.compras.CompraDetalle;
+import com.data.data.repository.module.compras.CompraRepository;
+import com.data.data.service.core.EmpresaServiceImpl;
 
 @Service
 public class CompraServiceImpl implements CompraService {
+
+    @Autowired
+    private CompraRepository servicio;
+
+    @Autowired
+    private EmpresaServiceImpl servicioEmpresa;
 
     @Override
     public List<Compra> findAll() {
@@ -17,9 +28,24 @@ public class CompraServiceImpl implements CompraService {
     }
 
     @Override
+    @Transactional
     public Compra save(Compra objecto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'save'");
+        // Numerador (id_nrodocum_ajustestock) actualizar.
+        Integer Nrodocum;
+        Nrodocum = servicioEmpresa.NumeradorNextReal("id_nrodocum_compra").getNext_value().intValue();
+        objecto.setNroDocum(Nrodocum);
+
+        if (objecto.getDetalles() != null) {
+            for (CompraDetalle detalle : objecto.getDetalles()) {
+                detalle.setCabecera(objecto);
+            }
+        }
+        Compra objecto_nuevo = this.servicio.save(objecto);
+
+        // Obtener el ID generado
+        //Integer idTransGenerado = objecto_nuevo.getIdTrans();
+        //this.llamarStoredProcedure(idTransGenerado);
+        return objecto_nuevo;
     }
 
     @Override

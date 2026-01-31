@@ -3,6 +3,7 @@ package com.data.data.service.module.impuesto;
 import java.util.List;
 import java.util.Optional;
 
+import com.data.data.interfaces.impuestos.ImpuestoCombo;
 import com.data.data.model.module.impuesto.TasaImpuesto;
 
 public interface TasaImpuestoService {
@@ -17,4 +18,8 @@ public interface TasaImpuestoService {
 
     // Buscar Categoria por llaves
     Optional<TasaImpuesto> findById(Integer Id);
+
+    //Tasa Impuestos
+    List<ImpuestoCombo> findImpuestos();
+    
 }

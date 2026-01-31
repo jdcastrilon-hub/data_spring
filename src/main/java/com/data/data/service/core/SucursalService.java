@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.data.data.model.core.Sucursales;
+import com.data.data.pojos.bodega.SucursalxBodegas;
 
 public interface SucursalService {
     // Lista Completa
@@ -20,4 +21,7 @@ public interface SucursalService {
 
     // Lista Sucursales x Empresa
     List<Sucursales> findByidEmpresa(Integer idEmpresa);
+
+    //Lista Sucursales x Bodega
+    List<SucursalxBodegas> findByBodegas();
 }

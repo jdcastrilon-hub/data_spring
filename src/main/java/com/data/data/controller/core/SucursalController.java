@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.data.data.model.core.Sucursales;
+import com.data.data.pojos.bodega.SucursalxBodegas;
 import com.data.data.pojos.core.ApiResponse;
 import com.data.data.service.core.SucursalService;
 
@@ -35,6 +36,11 @@ public class SucursalController {
     @GetMapping("list")
     public List<Sucursales> list() {
         return servicio.findAll();
+    }
+
+    @GetMapping("sucursalesxBodega")
+    public List<SucursalxBodegas> listxBodegas() {
+        return servicio.findByBodegas();
     }
 
 }

@@ -13,6 +13,8 @@ import lombok.Setter;
 @Setter
 public class SucursalxBodegas {
 
+    private Integer id;
+    private Integer idEmpresa;
     private String codSucursal;
     private String nomSucursal;
     private List<BodegaPojo> list_bodegas;

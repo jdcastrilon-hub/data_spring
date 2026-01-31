@@ -14,4 +14,5 @@ public interface SucursalesRepository extends  JpaRepository<Sucursales,Integer>
      * El campo en la entidad es 'idEmpresa'.
      */
     List<Sucursales> findByIdEmpresa(Integer idEmpresa);
+
 }

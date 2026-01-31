@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.data.data.interfaces.impuestos.ImpuestoCombo;
 import com.data.data.model.module.impuesto.TasaImpuesto;
 import com.data.data.pojos.core.ApiResponse;
 import com.data.data.service.module.impuesto.TasaImpuestoService;
@@ -35,5 +36,10 @@ public class TasaImpuestoController {
     @GetMapping("list")
     public List<TasaImpuesto> list() {
         return servicio.findAll();
+    }
+
+    @GetMapping("listImpuestos")
+    public List<ImpuestoCombo> listImpuestos() {
+        return servicio.findImpuestos();
     }
 }

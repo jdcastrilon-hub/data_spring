@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import com.data.data.interfaces.module.compras.CiudadesListView;
 import com.data.data.interfaces.module.compras.PersonaSearch;
+import com.data.data.interfaces.module.compras.ProveedorSearch;
 import com.data.data.model.module.compras.Proveedor;
 
 public interface ProveedorService {
@@ -19,4 +20,6 @@ public interface ProveedorService {
     List<CiudadesListView> listCiudades();
 
     List<PersonaSearch> findPersonaByQuery(String Query);
+
+    List<ProveedorSearch> findProveedorByQuery(String Query);
 }

@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.data.data.interfaces.module.compras.CiudadesListView;
 import com.data.data.interfaces.module.compras.PersonaSearch;
+import com.data.data.interfaces.module.compras.ProveedorSearch;
 import com.data.data.model.module.compras.Proveedor;
 import com.data.data.pojos.core.ApiResponse;
 import com.data.data.service.module.compras.ProveedorService;
@@ -39,9 +40,14 @@ public class ProveedorController {
     }
 
     // Buscar articulo para seleccion de filtro
-    @GetMapping("Search")
+    @GetMapping("PersonaSearch")
     public List<PersonaSearch> BuscarPersona(String query) {
         return servicio.findPersonaByQuery(query);
+    }
+
+    @GetMapping("ProveedorSearch")
+    public List<ProveedorSearch> BuscarProveedor(String query) {
+        return servicio.findProveedorByQuery(query);
     }
 
 }

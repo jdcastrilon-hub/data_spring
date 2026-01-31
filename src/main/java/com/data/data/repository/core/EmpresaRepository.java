@@ -16,7 +16,7 @@ public interface EmpresaRepository extends CrudRepository<Empresas, Integer> {
      * Server),
      * ajusta la sintaxis de la consulta nativa.
      */
-    @Query(value = "SELECT (last_value + increment_by) AS next_value\n" + //
+    @Query(value = "SELECT COALESCE((last_value + increment_by),1) AS next_value\n" + //
             "FROM pg_sequences\n" + //
             "WHERE sequencename =:numerador ", nativeQuery = true)
     Numerador NumeradorNext(@Param("numerador") String numerador);

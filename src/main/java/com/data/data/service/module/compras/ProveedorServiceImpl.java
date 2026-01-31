@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.data.data.interfaces.module.compras.CiudadesListView;
 import com.data.data.interfaces.module.compras.PersonaSearch;
+import com.data.data.interfaces.module.compras.ProveedorSearch;
 import com.data.data.model.module.compras.Proveedor;
 import com.data.data.repository.module.compras.PersonaRepository;
 import com.data.data.repository.module.compras.ProveedorRepository;
@@ -51,7 +52,12 @@ public class ProveedorServiceImpl implements ProveedorService {
 
     @Override
     public List<PersonaSearch> findPersonaByQuery(String Query) {
-      return (List<PersonaSearch>) servicioPersona.findPersonaByQuery(Query);
+        return (List<PersonaSearch>) servicioPersona.findPersonaByQuery(Query);
+    }
+
+    @Override
+    public List<ProveedorSearch> findProveedorByQuery(String Query) {
+        return (List<ProveedorSearch>) servicio.findProveedorByQuery(Query);
     }
 
 }
